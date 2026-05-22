@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Образовательный центр "Знание"</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2C3E50;
+            --accent-color: #E67E22;
+            --success-color: #27AE60;
+            --danger-color: #E74C3C;
+            --light-bg: #F5F5F5;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #777777;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--light-bg);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header block */
+        .header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .header__logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .header__logo-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .header__logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Navigation block */
+        .navigation {
+            display: flex;
+        }
+
+        .navigation__list {
+            display: flex;
+            list-style: none;
+        }
+
+        .navigation__item {
+            margin-left: 25px;
+        }
+
+        .navigation__link {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .navigation__link:hover {
+            color: var(--accent-color);
+        }
+
+        .navigation__link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .navigation__link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero block */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero__title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.3s;
+        }
+
+        .hero__subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.6s;
+        }
+
+        .hero__button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.9s;
+        }
+
+        .hero__button:hover {
+            background-color: #D35400;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Features block */
+        .features {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+
+        .features__list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card__icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card__title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Courses block */
+        .courses {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+
+        .courses__list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-card__image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .course-card__content {
+            padding: 25px;
+        }
+
+        .course-card__title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .course-card__description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .course-card__info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .course-card__button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .course-card__button:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Teachers block */
+        .teachers {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .teachers__list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .teacher-card {
+            text-align: center;
+            padding: 25px;
+            border-radius: 8px;
+            background-color: var(--light-bg);
+            transition: var(--transition);
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .teacher-card__photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .teacher-card__name {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .teacher-card__subject {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Schedule block */
+        .schedule {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+
+        .schedule__container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .schedule-table {
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .schedule-table__header {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .schedule-table__row {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr 1fr;
+            border-bottom: 1px solid #eee;
+        }
+
+        .schedule-table__row:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-table__cell {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .schedule-table__header .schedule-table__cell {
+            font-weight: 600;
+        }
+
+        /* Auth block */
+        .auth {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .auth__container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .auth-form {
+            background-color: var(--light-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .auth-form__title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .auth-form__group {
+            margin-bottom: 20px;
+        }
+
+        .auth-form__label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .auth-form__input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .auth-form__input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .auth-form__button {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-form__button:hover {
+            background-color: #D35400;
+        }
+
+        /* Footer block */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer__container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer__title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer__text {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+        }
+
+        .footer__links {
+            list-style: none;
+        }
+
+        .footer__link-item {
+            margin-bottom: 10px;
+        }
+
+        .footer__link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer__link:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .footer__social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer__social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer__social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer__copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .navigation__list {
+                display: none;
+            }
+            
+            .hero__title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .schedule-table__row {
+                grid-template-columns: 1fr;
+                border-bottom: 2px solid #eee;
+            }
+            
+            .schedule-table__cell {
+                text-align: left;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .schedule-table__cell:last-child {
+                border-bottom: none;
+            }
+        }
+
+        /* Utility classes */
+        .hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header block -->
+    <header class="header">
+        <div class="container header__container">
+            <a href="#" class="header__logo">
+                <i class="fas fa-graduation-cap header__logo-icon"></i>
+                <span class="header__logo-text">Знание</span>
+            </a>
+            
+            <!-- Navigation block -->
+            <nav class="navigation">
+                <ul class="navigation__list">
+                    <li class="navigation__item">
+                        <a href="#" class="navigation__link">Главная</a>
+                    </li>
+                    <li class="navigation__item">
+                        <a href="#courses" class="navigation__link">Курсы</a>
+                    </li>
+                    <li class="navigation__item">
+                        <a href="#teachers" class="navigation__link">Преподаватели</a>
+                    </li>
+                    <li class="navigation__item">
+                        <a href="#schedule" class="navigation__link">Расписание</a>
+                    </li>
+                    <li class="navigation__item">
+                        <a href="#auth" class="navigation__link">Вход</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero block -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero__title">Образовательный центр "Знание"</h1>
+            <p class="hero__subtitle">Мы предлагаем современные образовательные программы для всех возрастов. Повышайте квалификацию, получайте новые знания и достигайте своих целей вместе с нами.</p>
+            <a href="#courses" class="hero__button">Выбрать курс</a>
+        </div>
+    </section>
+
+    <!-- Features block -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Наши преимущества</h2>
+            <div class="features__list">
+                <div class="feature-card hidden">
+                    <i class="fas fa-user-tie feature-card__icon"></i>
+                    <h3 class="feature-card__title">Опытные преподаватели</h3>
+                    <p class="feature-card__description">Наши преподаватели - практикующие специалисты с большим опытом работы.</p>
+                </div>
+                <div class="feature-card hidden">
+                    <i class="fas fa-laptop-code feature-card__icon"></i>
+                    <h3 class="feature-card__title">Современные программы</h3>
+                    <p class="feature-card__description">Образовательные программы соответствуют актуальным требованиям рынка.</p>
+                </div>
+                <div class="feature-card hidden">
+                    <i class="fas fa-chart-line feature-card__icon"></i>
+                    <h3 class="feature-card__title">Гарантированный результат</h3>
+                    <p class="feature-card__description">95% наших выпускников успешно применяют полученные знания на практике.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses block -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2 class="section-title">Популярные курсы</h2>
+            <div class="courses__list">
+                <div class="course-card hidden">
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Программирование" class="course-card__image">
+                    <div class="course-card__content">
+                        <h3 class="course-card__title">Web-разработка</h3>
+                        <p class="course-card__description">Полный курс по созданию современных веб-сайтов и приложений. Изучите HTML, CSS, JavaScript и популярные фреймворки.</p>
+                        <div class="course-card__info">
+                            <span><i class="far fa-clock"></i> 6 месяцев</span>
+                            <span><i class="fas fa-user-friends"></i> 25 мест</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <a href="#" class="course-card__button">Подробнее</a>
+                    </div>
+                </div>
+                
+                <div class="course-card hidden">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Анализ данных" class="course-card__image">
+                    <div class="course-card__content">
+                        <h3 class="course-card__title">Анализ данных</h3>
+                        <p class="course-card__description">Курс по сбору, обработке и анализу данных. Изучите Python, SQL, библиотеки для анализа и визуализации данных.</p>
+                        <div class="course-card__info">
+                            <span><i class="far fa-clock"></i> 4 месяца</span>
+                            <span><i class="fas fa-user-friends"></i> 20 мест</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <a href="#" class="course-card__button">Подробнее</a>
+                    </div>
+                </div>
+                
+                <div class="course-card hidden">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w-1350&q=80" alt="Дизайн" class="course-card__image">
+                    <div class="course-card__content">
+                        <h3 class="course-card__title">Графический дизайн</h3>
+                        <p class="course-card__description">Освойте Adobe Photoshop, Illustrator и Figma. Научитесь создавать логотипы, брендбуки, интерфейсы и рекламные материалы.</p>
+                        <div class="course-card__info">
+                            <span><i class="far fa-clock"></i> 5 месяцев</span>
+                            <span><i class="fas fa-user-friends"></i> 18 мест</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <a href="#" class="course-card__button">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers block -->
+    <section id="teachers" class="teachers">
+        <div class="container">
+            <h2 class="section-title">Наши преподаватели</h2>
+            <div class="teachers__list">
+                <div class="teacher-card hidden">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=634&q=80" alt="Александр Петров" class="teacher-card__photo">
+                    <h3 class="teacher-card__name">Александр Петров</h3>
+                    <p class="teacher-card__subject">Web-разработка</p>
+                    <p class="teacher-card__bio">Full-stack разработчик с 10-летним опытом. Работал в крупных IT-компаниях.</p>
+                </div>
+                
+                <div class="teacher-card hidden">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=634&q=80" alt="Екатерина Сидорова" class="teacher-card__photo">
+                    <h3 class="teacher-card__name">Екатерина Сидорова</h3>
+                    <p class="teacher-card__subject">Анализ данных</p>
+                    <p class="teacher-card__bio">Data scientist в международной компании. Специализируется на машинном обучении.</p>
+                </div>
+                
+                <div class="teacher-card hidden">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=634&q=80" alt="Максим Иванов" class="teacher-card__photo">
+                    <h3 class="teacher-card__name">Максим Иванов</h3>
+                    <p class="teacher-card__subject">Графический дизайн</p>
+                    <p class="teacher-card__bio">Арт-директор с 8-летним опытом. Работал с известными брендами.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule block -->
+    <section id="schedule" class="schedule">
+        <div class="container schedule__container">
+            <h2 class="section-title">Расписание занятий</h2>
+            <div class="schedule-table">
+                <div class="schedule-table__header schedule-table__row">
+                    <div class="schedule-table__cell">Курс</div>
+                    <div class="schedule-table__cell">Дата начала</div>
+                    <div class="schedule-table__cell">Дни недели</div>
+                    <div class="schedule-table__cell">Время</div>
+                </div>
+                <div class="schedule-table__row">
+                    <div class="schedule-table__cell">Web-разработка</div>
+                    <div class="schedule-table__cell">15.10.2023</div>
+                    <div class="schedule-table__cell">Пн, Ср, Пт</div>
+                    <div class="schedule-table__cell">18:30 - 20:30</div>
+                </div>
+                <div class="schedule-table__row">
+                    <div class="schedule-table__cell">Анализ данных</div>
+                    <div class="schedule-table__cell">20.10.2023</div>
+                    <div class="schedule-table__cell">Вт, Чт</div>
+                    <div class="schedule-table__cell">19:00 - 21:30</div>
+                </div>
+                <div class="schedule-table__row">
+                    <div class="schedule-table__cell">Графический дизайн</div>
+                    <div class="schedule-table__cell">25.10.2023</div>
+                    <div class="schedule-table__cell">Ср, Сб</div>
+                    <div class="schedule-table__cell">17:00 - 19:00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth block -->
+    <section id="auth" class="auth">
+        <div class="container auth__container">
+            <div class="auth-form hidden">
+                <h2 class="auth-form__title">Вход в личный кабинет</h2>
+                <form id="loginForm">
+                    <div class="auth-form__group">
+                        <label for="email" class="auth-form__label">Электронная почта</label>
+                        <input type="email" id="email" class="auth-form__input" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="auth-form__group">
+                        <label for="password" class="auth-form__label">Пароль</label>
+                        <input type="password" id="password" class="auth-form__input" placeholder="Введите пароль" required>
+                    </div>
+                    <button type="submit" class="auth-form__button">Войти</button>
+                </form>
+                <p class="footer__text" style="text-align: center; margin-top: 20px;">Нет аккаунта? <a href="#" style="color: var(--accent-color);">Зарегистрироваться</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer block -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__section">
+                <h3 class="footer__title">Образовательный центр "Знание"</h3>
+                <p class="footer__text">Мы помогаем людям получать актуальные знания и навыки, необходимые для успешной карьеры в современном мире.</p>
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="footer__social-link"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="footer__social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer__section">
+                <h3 class="footer__title">Контакты</h3>
+                <p class="footer__text"><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Образцова, д. 25</p>
+                <p class="footer__text"><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p class="footer__text"><i class="fas fa-envelope"></i> info@znanie-center.ru</p>
+            </div>
+            
+            <div class="footer__section">
+                <h3 class="footer__title">Быстрые ссылки</h3>
+                <ul class="footer__links">
+                    <li class="footer__link-item"><a href="#" class="footer__link">О нас</a></li>
+                    <li class="footer__link-item"><a href="#courses" class="footer__link">Курсы</a></li>
+                    <li class="footer__link-item"><a href="#teachers" class="footer__link">Преподаватели</a></li>
+                    <li class="footer__link-item"><a href="#schedule" class="footer__link">Расписание</a></li>
+                    <li class="footer__link-item"><a href="#" class="footer__link">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer__copyright">
+            <div class="container">
+                <p>&copy; 2023 Образовательный центр "Знание". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация появления элементов при скролле
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за всеми элементами с классом hidden
+            document.querySelectorAll('.hidden').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Обработка формы входа
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // В реальном приложении здесь был бы запрос к серверу
+                alert(`Вход выполнен!\nEmail: ${email}\nПароль: ${password}\n\nВ реальном приложении данные были бы отправлены на сервер.`);
+                
+                // Очистка формы
+                document.getElementById('loginForm').reset();
+            });
+            
+            // Плавная прокрутка к якорям
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
